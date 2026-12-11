@@ -242,7 +242,7 @@ module load devel/miniforge/25.3.1-python-3.12
 
 conda activate r_ragg_env
 
-Rscript rcode.r 2\>&1 \| tee run.log 
+Rscript rcode.r 2\>&1 | tee run.log 
 ```
 
 A bash script must always indicate the location of the bash language at the start of the script `#!/bin/bash`. This path is general for all Linux environments. Then, I introduce the details of this job to the cluster queuing tool SBATCH. I ask SBATCH to bring the script to the `dev_cpu` cluster (choose the cluster according to your needs [here](https://wiki.bwhpc.de/e/BwUniCluster3.0/Running_Jobs#Regular_Queues) or check which cluster is currently idle with the command `sinfo_t_idle`).
