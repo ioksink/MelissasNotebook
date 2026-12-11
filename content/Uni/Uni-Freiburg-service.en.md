@@ -221,10 +221,26 @@ module load devel/miniforge/25.3.1-python-3.12
 - The system only accepts bash scripts
 - My submitting script template for R code
 
-```bash
-script.sh #!/bin/bash \# #SBATCH --partition=dev_cpu #SBATCH --job-name=myJob #SBATCH --time=00:20:00 #SBATCH --nodes=1 #SBATCH --ntasks-per-node=1 #SBATCH --cpus-per-task=16 #SBATCH --error=error.log #SBATCH --mem=32gb #SBATCH --mail-type=ALL #SBATCH --mail-user=yk112\@email.uni-freiburg.de
+script.sh:
 
-module load math/R/4.5.1 module load compiler/gnu/14.2 module load devel/miniforge/25.3.1-python-3.12 conda activate r_ragg_env
+```bash
+#!/bin/bash
+# #SBATCH --partition=dev_cpu
+#SBATCH --job-name=any_name
+#SBATCH --time=00:20:00
+#SBATCH --nodes=1
+#SBATCH--ntasks-per-node=1
+#SBATCH --cpus-per-task=16
+#SBATCH --error=error.log
+#SBATCH --mem=32gb
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=yk112@email.uni-freiburg.de
+
+module load math/R/4.5.1
+module load compiler/gnu/14.2
+module load devel/miniforge/25.3.1-python-3.12
+
+conda activate r_ragg_env
 
 Rscript rcode.r 2\>&1 \| tee run.log 
 ```
